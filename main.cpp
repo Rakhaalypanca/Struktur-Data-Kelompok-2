@@ -26,7 +26,90 @@ int main() {
              << " 0. Keluar\n";
         pilih = inputAngka("Pilih: ", 0, 22);
 
-        // >>> TEMPEL BLOK IF / ELSE IF RAKHA & ARDHANA DI SINI <<<
+        if (pilih == 1) {
+            cout << "ID ancaman: "; cin >> a.id;
+            if (findAncaman(LA, a.id) != NULL) cout << "Gagal: ID sudah ada\n";
+            else {
+                cout << "Nama ancaman: "; cin >> a.nama;
+                a.risiko = inputAngka("Risiko (1-10): ", 1, 10);
+                insertLastAncaman(LA, createElmAncaman(a));
+                cout << "Berhasil\n";
+            }
+        }
+
+        // [TEMPAT ARDHANA: else if (pilih == 2)]
+
+        else if (pilih == 3) {
+            cout << "ID ancaman: "; cin >> ida; p = findAncaman(LA, ida);
+            cout << "ID aset: ";    cin >> ids; c = findAset(LS, ids);
+            if (p == NULL || c == NULL) cout << "Gagal: ancaman atau aset tidak ditemukan\n";
+            else if (findInsiden(LI, p, c) != NULL) cout << "Gagal: relasi sudah ada\n";
+            else {
+                cout << "Status (Open/InProgress/Mitigated): "; cin >> i.status;
+                cout << "Waktu penanganan (jam): "; cin >> i.jam;
+                if (cin.fail()) { cin.clear(); cin.ignore(1000, '\n'); i.jam = 0; }
+                insertLastInsiden(LI, createElmInsiden(i, p, c));
+                cout << "Berhasil\n";
+            }
+        } else if (pilih == 4) {
+            cout << "ID ancaman: "; cin >> ida; p = findAncaman(LA, ida);
+            if (p == NULL) cout << "Gagal: ancaman tidak ditemukan\n";
+            else cout << "Berhasil, " << deleteAncaman(LA, LI, p) << " insiden ikut dihapus\n";
+        }
+
+        // [TEMPAT ARDHANA: else if (pilih == 5)]
+
+        else if (pilih == 6) {
+            cout << "ID ancaman: "; cin >> ida; p = findAncaman(LA, ida);
+            cout << "ID aset: ";    cin >> ids; c = findAset(LS, ids);
+            if (p == NULL || c == NULL) cout << "Gagal: ancaman atau aset tidak ditemukan\n";
+            else if (hapusInsiden(LI, p, c) == 0) cout << "Gagal: relasi tidak ada\n";
+            else cout << "Berhasil, ancaman dan aset tetap ada\n";
+        } else if (pilih == 7) {
+            cout << "ID ancaman: "; cin >> ida; p = findAncaman(LA, ida);
+            if (p == NULL) cout << "Tidak ditemukan\n";
+            else cout << p->info.id << " | " << p->info.nama << " | risiko " << p->info.risiko << endl;
+        }
+
+        // [TEMPAT ARDHANA: else if (pilih == 8)]
+        // [TEMPAT ARDHANA: else if (pilih == 9)]
+
+        else if (pilih == 10) {
+            showAllAncaman(LA);
+        }
+
+        // [TEMPAT ARDHANA: else if (pilih == 11)]
+
+        else if (pilih == 12) {
+            cout << "ID ancaman: "; cin >> ida; p = findAncaman(LA, ida);
+            if (p == NULL) cout << "Ancaman tidak ditemukan\n";
+            else showAsetOfAncaman(LI, p);
+        }
+
+        // [TEMPAT ARDHANA: else if (pilih == 13)]
+        // [TEMPAT ARDHANA: else if (pilih == 14)]
+        // [TEMPAT ARDHANA: else if (pilih == 15)]
+
+        else if (pilih == 16) {
+            showAncamanDanAset(LA, LI);
+        }
+
+        // [TEMPAT ARDHANA: else if (pilih == 17)]
+
+        else if (pilih == 18) {
+            cout << "ID ancaman: "; cin >> ida; p = findAncaman(LA, ida);
+            if (p == NULL) cout << "Ancaman tidak ditemukan\n";
+            else cout << "Jumlah aset terdampak: " << countAsetOfAncaman(LI, p) << endl;
+        }
+
+        // [TEMPAT ARDHANA: else if (pilih == 19)]
+        // [TEMPAT ARDHANA: else if (pilih == 20)]
+
+        else if (pilih == 21) {
+            cout << "Jumlah ancaman tanpa aset terdampak: " << countAncamanTanpaAset(LA, LI) << endl;
+        }
+
+        // [TEMPAT ARDHANA: else if (pilih == 22)]
 
     } while (pilih != 0);
 
